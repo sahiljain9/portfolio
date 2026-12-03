@@ -1,0 +1,108 @@
+.about-portrait:has(.digital-twin) {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.about-portrait:has(.digital-twin)
+.about-portrait-ring,
+.about-portrait:has(.digital-twin)
+.about-portrait-label {
+  display: none;
+}
+
+.digital-twin {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #FFFFFF,
+    #E6ECF3 55%,
+    #C8D4E3
+  );
+}
+
+.twin-canvas {
+  position: absolute;
+  inset: 35px 0 120px;
+}
+
+.twin-header {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: .13em;
+  color: #52657D;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.twin-header i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5489C7;
+  box-shadow: 0 0 12px #5489C7;
+}
+
+.twin-header span {
+  margin-left: auto;
+}
+
+.twin-metrics {
+  position: absolute;
+  bottom: 135px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.twin-metrics span {
+  padding: 6px 9px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid #C8D4E3;
+  border-radius: 6px;
+  font-size: 8px;
+  color: #52657D;
+}
+
+.twin-instruction {
+  position: absolute;
+  bottom: 110px;
+  width: 100%;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: #52657D;
+  pointer-events: none;
+}
+
+.twin-loading {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 15px;
+  color: #52657D;
+}
+
+.twin-loading strong {
+  font-size: 90px;
+  letter-spacing: -.08em;
+}
+
+.about-portrait:has(.digital-twin)
+.about-portrait-caption {
+  z-index: 5;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(20px);
+}

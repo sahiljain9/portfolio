@@ -1,4 +1,4 @@
-import NeuralAvatar from "./NeuralAvatar";
+import NeuralDigitalTwin from "./NeuralDigitalTwin";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -88,7 +88,7 @@ export default function AboutHero() {
           <div className="about-portrait-ring ring-outer" />
           <div className="about-portrait-ring ring-inner" />
 
-          <NeuralAvatar />
+          <NeuralDigitalTwin />
 
           <span className="about-portrait-label">
             PERSONAL PORTFOLIO
