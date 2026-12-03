@@ -1,4 +1,5 @@
-import NeuralAvatar from "./NeuralAvatar";\nimport { Link } from "react-router-dom";
+import NeuralAvatar from "./NeuralAvatar";
+import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   MapPin,
