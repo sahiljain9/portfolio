@@ -1,0 +1,167 @@
+.about-portrait:has(.neural-avatar) {
+  isolation: isolate;
+  overflow: hidden;
+  background: #E8ECF1;
+}
+
+.about-portrait:has(.neural-avatar)
+.about-portrait-ring,
+.about-portrait:has(.neural-avatar)
+.about-portrait-label {
+  display: none;
+}
+
+.neural-avatar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      #FFFFFF 0%,
+      #F1F4F8 45%,
+      #D9E0E9 100%
+    );
+}
+
+.neural-canvas {
+  position: absolute;
+  inset: 25px 0 90px;
+  z-index: 2;
+}
+
+.neural-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(100,116,139,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(100,116,139,.065) 1px,
+      transparent 1px
+    );
+  background-size: 30px 30px;
+  mask-image:
+    radial-gradient(
+      ellipse,
+      black,
+      transparent 85%
+    );
+}
+
+.neural-top {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #52657D;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.neural-top > span:last-child {
+  margin-left: auto;
+}
+
+.neural-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7297C5;
+  box-shadow: 0 0 12px #7297C5;
+  animation: neural-pulse 2s infinite;
+}
+
+.neural-side {
+  position: absolute;
+  top: 80px;
+  right: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: #65768D;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.neural-scan {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 15%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #91B9E6,
+    transparent
+  );
+  box-shadow: 0 0 18px #91B9E6;
+  animation: neural-scan 7s linear infinite;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.neural-interaction {
+  position: absolute;
+  bottom: 115px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: #52657D;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.about-portrait:has(.neural-avatar)
+.about-portrait-caption {
+  z-index: 5;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(20px);
+}
+
+.neural-fallback {
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: #52657D;
+}
+
+.neural-fallback strong {
+  font-size: 100px;
+  letter-spacing: -.08em;
+}
+
+@keyframes neural-pulse {
+  50% { opacity: .4; }
+}
+
+@keyframes neural-scan {
+  0% { top: 15%; opacity: 0; }
+  10% { opacity: .7; }
+  90% { opacity: .7; }
+  100% { top: 78%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-scan,
+  .neural-indicator {
+    animation: none;
+  }
+
+  .neural-scan {
+    display: none;
+  }
+}

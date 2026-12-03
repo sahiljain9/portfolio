@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import NeuralAvatar from "./NeuralAvatar";\nimport { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   MapPin,
@@ -87,17 +87,7 @@ export default function AboutHero() {
           <div className="about-portrait-ring ring-outer" />
           <div className="about-portrait-ring ring-inner" />
 
-          {profile.photo ? (
-            <img
-              src={import.meta.env.BASE_URL + profile.photo}
-              alt={profile.name}
-              className="about-profile-image"
-            />
-          ) : (
-            <div className="about-monogram">
-              SJ<span>.</span>
-            </div>
-          )}
+          <NeuralAvatar />
 
           <span className="about-portrait-label">
             PERSONAL PORTFOLIO
