@@ -857,3 +857,92 @@
     display: none !important;
   }
 }
+
+
+/* Formspree contact integration */
+
+.contact-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.contact-send-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 25px;
+  min-height: 52px;
+  cursor: pointer;
+}
+
+.contact-send-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.contact-spinner {
+  animation: contact-spin 0.8s linear infinite;
+}
+
+@keyframes contact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  margin-top: 22px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.contact-feedback svg {
+  flex-shrink: 0;
+}
+
+.contact-feedback.success {
+  background: #EDF7F0;
+  border: 1px solid #C5E4CF;
+  color: #276749;
+}
+
+.contact-feedback.error {
+  background: #FFF1F1;
+  border: 1px solid #F0CCCC;
+  color: #A33A3A;
+}
+
+.contact-feedback strong {
+  font-weight: 600;
+}
+
+.contact-feedback p {
+  margin-top: 7px;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.contact-privacy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: #676D77;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.contact-privacy svg {
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-spinner {
+    animation: none;
+  }
+}

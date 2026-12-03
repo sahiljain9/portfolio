@@ -1,133 +1,200 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { FormEvent } from "react";
-import { Mail, Copy } from "lucide-react";
+import {
+  Send,
+  Loader2,
+  CheckCircle,
+  AlertCircle,
+  ShieldCheck,
+} from "lucide-react";
 
-import { portfolioConfig } from "../../data/portfolioConfig";
+const FORM_ENDPOINT = "https://formspree.io/f/xjyrbbvk";
 
 export default function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
 
-  const body =
-    "Name: " + name + "\n" +
-    "Email: " + email + "\n\n" +
-    message;
+  const [status, setStatus] = useState<
+    "idle" | "success" | "error"
+  >("idle");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const [feedback, setFeedback] = useState("");
+  const submitting = useRef(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!portfolioConfig.email) {
-      setStatus("Email contact is not configured. You can copy your message instead.");
-      return;
-    }
+    if (submitting.current) return;
 
-    window.location.href =
-      "mailto:" + portfolioConfig.email +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
+    const form = event.currentTarget;
+    const data = new FormData(form);
 
-    setStatus("Opening your email application. Send the message from there.");
-  }
+    submitting.current = true;
+    setSending(true);
+    setStatus("idle");
+    setFeedback("");
 
-  async function copyMessage() {
     try {
-      await navigator.clipboard.writeText(
-        "Subject: " + subject + "\n\n" + body
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      setStatus("success");
+      setFeedback(
+        "Thank you for reaching out. Your message has been submitted successfully."
       );
 
-      setStatus("Message copied.");
+      form.reset();
+
     } catch {
-      setStatus("Clipboard unavailable. Please copy the message manually.");
+      setStatus("error");
+      setFeedback(
+        "Your message could not be submitted. Please try again or contact me directly by email."
+      );
+
+    } finally {
+      submitting.current = false;
+      setSending(false);
     }
   }
 
   return (
     <form className="contact-form" onSubmit={submit}>
+      <p className="career-eyebrow">
+        PROFESSIONAL CONNECTIONS
+      </p>
+
       <h3>Start a conversation.</h3>
 
       <p className="career-description">
-        Prepare a message about a professional opportunity,
-        research discussion or collaboration.
+        Have a job opportunity, research discussion,
+        project idea or collaboration in mind?
+        I would be happy to hear from you.
       </p>
 
-      <label className="module-field">
-        Your name
+      <fieldset disabled={sending}>
+        <label className="module-field">
+          Your name
 
+          <input
+            className="module-input"
+            name="name"
+            placeholder="Enter your full name"
+            autoComplete="name"
+            required
+            maxLength={100}
+          />
+        </label>
+
+        <label className="module-field">
+          Email address
+
+          <input
+            className="module-input"
+            type="email"
+            name="email"
+            placeholder="you@company.com"
+            autoComplete="email"
+            required
+            maxLength={200}
+          />
+        </label>
+
+        <label className="module-field">
+          Subject
+
+          <input
+            className="module-input"
+            name="subject"
+            placeholder="Job opportunity or collaboration"
+            required
+            maxLength={150}
+          />
+        </label>
+
+        <label className="module-field">
+          Message
+
+          <textarea
+            className="module-input module-textarea"
+            name="message"
+            placeholder="Tell me about your opportunity..."
+            required
+            maxLength={3000}
+            minLength={10}
+          />
+        </label>
+
+        {/* Honeypot spam protection */}
         <input
-          className="module-input"
-          value={name}
-          required
-          maxLength={100}
-          autoComplete="name"
-          onChange={(event) => setName(event.target.value)}
+          type="text"
+          name="_gotcha"
+          style={{ display: "none" }}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
         />
-      </label>
-
-      <label className="module-field">
-        Email address
-
-        <input
-          className="module-input"
-          type="email"
-          value={email}
-          required
-          maxLength={200}
-          autoComplete="email"
-          onChange={(event) => setEmail(event.target.value)}
-        />
-      </label>
-
-      <label className="module-field">
-        Subject
-
-        <input
-          className="module-input"
-          value={subject}
-          required
-          maxLength={150}
-          onChange={(event) => setSubject(event.target.value)}
-        />
-      </label>
-
-      <label className="module-field">
-        Message
-
-        <textarea
-          className="module-input module-textarea"
-          value={message}
-          required
-          maxLength={3000}
-          onChange={(event) => setMessage(event.target.value)}
-        />
-      </label>
-
-      <div className="career-actions">
-        {portfolioConfig.email && (
-          <button type="submit" className="career-primary-button">
-            <Mail size={18} /> Open email draft
-          </button>
-        )}
 
         <button
-          type="button"
-          className="career-secondary-button"
-          disabled={!message.trim()}
-          onClick={() => void copyMessage()}
+          type="submit"
+          className="career-primary-button contact-send-button"
+          disabled={sending}
         >
-          <Copy size={17} /> Copy message
+          {sending ? (
+            <>
+              <Loader2
+                size={19}
+                className="contact-spinner"
+              />
+              Sending message...
+            </>
+          ) : (
+            <>
+              <Send size={18} />
+              Send Message
+            </>
+          )}
         </button>
+      </fieldset>
+
+      {status !== "idle" && (
+        <div
+          role={status === "error" ? "alert" : "status"}
+          className={"contact-feedback " + status}
+        >
+          {status === "success" ? (
+            <CheckCircle size={23} />
+          ) : (
+            <AlertCircle size={23} />
+          )}
+
+          <div>
+            <strong>
+              {status === "success"
+                ? "Message submitted!"
+                : "Submission failed"}
+            </strong>
+
+            <p>{feedback}</p>
+          </div>
+        </div>
+      )}
+
+      <div className="contact-privacy">
+        <ShieldCheck size={17} />
+
+        <span>
+          Your details are processed through Formspree
+          to deliver your message by email.
+        </span>
       </div>
-
-      <p className="module-count">
-        {portfolioConfig.email
-          ? "This form opens your email application. It does not send messages automatically."
-          : "Direct email contact is not configured yet."}
-      </p>
-
-      {status && <p role="status" className="module-notice">{status}</p>}
     </form>
   );
-}
+}\n
