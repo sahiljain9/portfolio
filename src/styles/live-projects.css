@@ -1,0 +1,57 @@
+.live-project-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 11px 17px;
+  margin: 8px 8px 8px 0;
+  background: #17181C;
+  color: #FFFFFF;
+  border: 1px solid #17181C;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.live-project-button:hover {
+  background: #414650;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.live-project-button:focus-visible {
+  outline: 2px solid #52657D;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-project-button {
+    transition: none;
+  }
+
+  .live-project-button:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .resume-document .live-project-button {
+    background: transparent;
+    color: #17181C;
+    border: 0;
+    padding: 0;
+  }
+
+  .resume-document .live-project-button svg {
+    display: none;
+  }
+
+  .resume-document .live-project-button::after {
+    content: attr(href);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+}

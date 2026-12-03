@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "name": "Portfolio",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    },
+    "editor.formatOnSave": true
+  }
+}

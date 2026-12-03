@@ -1,0 +1,606 @@
+.about-page {
+  background: #F5F5F7;
+  color: #17181C;
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.about-section {
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.about-eyebrow {
+  color: #52657D;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.about-hero {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+  padding-top: 160px;
+  padding-bottom: 80px;
+}
+
+.about-hero h1 {
+  font-size: clamp(58px, 7vw, 108px);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  margin: 24px 0 30px;
+}
+
+.about-hero h1 span,
+.about-section-title span,
+.about-cta h2 span {
+  color: #737780;
+}
+
+.about-hero h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.about-headline {
+  color: #555B65;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.about-description {
+  max-width: 570px;
+  color: #555B65;
+  font-size: 16px;
+  line-height: 1.85;
+  margin-top: 25px;
+}
+
+.about-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #676D77;
+  font-size: 14px;
+  margin-top: 22px;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.about-primary-button,
+.about-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 23px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.about-primary-button {
+  background: #17181C;
+  color: #FFFFFF;
+  border: 1px solid #17181C;
+}
+
+.about-primary-button:hover {
+  background: #414650;
+  transform: translateY(-2px);
+}
+
+.about-secondary-button {
+  background: #FFFFFF;
+  color: #17181C;
+  border: 1px solid #DDE1E7;
+}
+
+.about-secondary-button:hover {
+  background: #EBEDF0;
+  transform: translateY(-2px);
+}
+
+/* Portrait */
+
+.about-portrait {
+  position: relative;
+  min-height: 450px;
+  aspect-ratio: 4 / 5;
+  border-radius: 34px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #FFFFFF,
+    #E5E7EB 65%,
+    #D5D8DE
+  );
+  border: 1px solid #FFFFFF;
+  box-shadow: 0 24px 70px rgba(23, 24, 28, 0.10);
+}
+
+.about-monogram {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(100px, 14vw, 190px);
+  font-weight: 700;
+  letter-spacing: -0.12em;
+  color: #555B65;
+  text-shadow: 0 8px 18px rgba(23, 24, 28, 0.10);
+}
+
+.about-monogram span {
+  color: #A9AFB9;
+}
+
+.about-portrait-ring {
+  position: absolute;
+  border: 1px solid rgba(115, 119, 128, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-portrait .ring-outer {
+  width: 85%;
+  aspect-ratio: 1;
+  border-style: dashed;
+  animation: about-spin 40s linear infinite;
+}
+
+.about-portrait .ring-inner {
+  width: 68%;
+  aspect-ratio: 1;
+}
+
+@keyframes about-spin {
+  to { transform: rotate(360deg); }
+}
+
+.about-portrait-label {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #676D77;
+  z-index: 2;
+}
+
+.about-portrait-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  z-index: 2;
+}
+
+.about-portrait-caption small {
+  color: #676D77;
+  font-size: 12px;
+}
+
+.about-profile-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+/* Section headings */
+
+.about-section-title {
+  color: #17181C;
+  font-size: clamp(35px, 4.5vw, 65px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+/* Story */
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  border-top: 1px solid #DDE1E7;
+  padding-top: 65px;
+}
+
+.about-story-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #555B65;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* Expertise */
+
+.about-expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-card {
+  height: 100%;
+  padding: 35px;
+  border-radius: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E1E4E9;
+  box-shadow: 0 8px 28px rgba(23, 24, 28, 0.035);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 45px rgba(23, 24, 28, 0.08);
+}
+
+.about-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.about-card small,
+.about-country-card small,
+.about-philosophy-card small {
+  color: #676D77;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.about-icon-box {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #F5F5F7, #DDE1E7);
+  color: #555B65;
+}
+
+.about-card h3 {
+  color: #17181C;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 28px 0 12px;
+}
+
+.about-card p,
+.about-philosophy-card p {
+  color: #555B65;
+  line-height: 1.8;
+}
+
+/* India to Ireland */
+
+.about-country-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  text-align: center;
+  padding: 45px 30px;
+  border-radius: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E1E4E9;
+  margin-bottom: 45px;
+}
+
+.about-country-card h3 {
+  font-size: clamp(30px, 5vw, 55px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  margin: 10px 0;
+}
+
+.about-country-card p {
+  color: #555B65;
+  font-size: 14px;
+}
+
+.about-country-route {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #737780;
+}
+
+.about-country-route span {
+  height: 1px;
+  flex: 1;
+  background: #C7CBD1;
+}
+
+/* Timeline */
+
+.about-timeline {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.about-timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 24px;
+  padding-bottom: 30px;
+}
+
+.about-timeline-row::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 55px;
+  bottom: 0;
+  width: 1px;
+  background: #C7CBD1;
+}
+
+.about-timeline > div:last-child
+.about-timeline-row::before {
+  display: none;
+}
+
+.about-timeline-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #555B65;
+  background: #FFFFFF;
+  border: 1px solid #DDE1E7;
+}
+
+.about-timeline-content {
+  background: #FFFFFF;
+  border: 1px solid #E1E4E9;
+  padding: 26px;
+  border-radius: 20px;
+}
+
+.about-timeline-content small {
+  color: #52657D;
+  font-size: 12px;
+}
+
+.about-timeline-content h3 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 10px 0;
+}
+
+.about-timeline-content p {
+  color: #555B65;
+  line-height: 1.75;
+}
+
+/* Philosophy */
+
+.about-philosophy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.about-philosophy-card {
+  height: 100%;
+  background: linear-gradient(145deg, #FFFFFF, #EBEDF0);
+  border: 1px solid #FFFFFF;
+  border-radius: 26px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(23, 24, 28, 0.04);
+}
+
+.about-philosophy-card h3 {
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  margin: 40px 0 18px;
+}
+
+/* Interests */
+
+.about-interests-card {
+  background: #FFFFFF;
+  border: 1px solid #E1E4E9;
+  border-radius: 30px;
+  padding: 45px;
+}
+
+.about-interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.about-interest-tags span {
+  background: #F5F5F7;
+  border: 1px solid #DDE1E7;
+  border-radius: 999px;
+  padding: 13px 20px;
+  color: #555B65;
+  font-size: 14px;
+  transition: background 0.25s, color 0.25s;
+}
+
+.about-interest-tags span:hover {
+  background: #17181C;
+  color: #FFFFFF;
+}
+
+/* Contact */
+
+.about-cta {
+  text-align: center;
+  padding: 110px 24px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(199, 203, 209, 0.25),
+    transparent 70%
+  );
+}
+
+.about-cta h2 {
+  font-size: clamp(36px, 5vw, 70px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  margin: 20px 0;
+}
+
+.about-cta p:not(.about-eyebrow) {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #555B65;
+  line-height: 1.8;
+}
+
+.about-cta .about-actions {
+  justify-content: center;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .about-hero {
+    gap: 35px;
+  }
+
+  .about-portrait {
+    min-height: 350px;
+  }
+
+  .about-philosophy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .about-container {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .about-hero {
+    grid-template-columns: 1fr;
+    padding-top: 130px;
+    padding-bottom: 40px;
+  }
+
+  .about-section {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(55px, 13vw, 85px);
+  }
+
+  .about-portrait {
+    min-height: 0;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .about-story-grid,
+  .about-expertise-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .about-card,
+  .about-interests-card {
+    padding: 25px;
+  }
+
+  .about-country-card {
+    padding: 25px 15px;
+    grid-template-columns: 1fr 50px 1fr;
+  }
+
+  .about-country-route {
+    gap: 4px;
+  }
+
+  .about-country-card p {
+    font-size: 12px;
+  }
+
+  .about-timeline-row {
+    grid-template-columns: 42px 1fr;
+    gap: 12px;
+  }
+
+  .about-timeline-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .about-timeline-row::before {
+    left: 20px;
+    top: 42px;
+  }
+
+  .about-timeline-content {
+    padding: 20px;
+  }
+
+  .about-cta {
+    padding: 75px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait .ring-outer {
+    animation: none;
+  }
+
+  .about-card,
+  .about-primary-button,
+  .about-secondary-button,
+  .about-interest-tags span {
+    transition: none;
+  }
+
+  .about-card:hover,
+  .about-primary-button:hover,
+  .about-secondary-button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,490 @@
+.premium-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+
+.premium-section-header {
+  max-width: 780px;
+  margin-bottom: 48px;
+}
+
+.premium-eyebrow {
+  color: #737780;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.premium-section-header h2,
+.premium-contact-section h2 {
+  color: #17181C;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin: 18px 0;
+}
+
+.premium-section-header h2 span,
+.premium-contact-section h2 span {
+  color: #737780;
+}
+
+.premium-section-header > p:last-child {
+  color: #555B65;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+.premium-project-grid,
+.premium-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.premium-project-card,
+.premium-skill-card,
+.premium-journey-card,
+.premium-research-card,
+.premium-github-card {
+  background: linear-gradient(145deg, #FFFFFF, #F8F9FB);
+  border: 1px solid rgba(115, 119, 128, 0.16);
+  border-radius: 26px;
+  overflow: hidden;
+  transition: border-color 0.35s, transform 0.35s;
+  height: 100%;
+}
+
+.premium-project-card:hover,
+.premium-skill-card:hover,
+.premium-journey-card:hover {
+  border-color: rgba(115, 119, 128, 0.55);
+  transform: translateY(-5px);
+}
+
+.premium-project-visual {
+  position: relative;
+  height: 245px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(115, 119, 128, 0.17),
+    transparent 68%
+  );
+  border-bottom: 1px solid rgba(115, 119, 128, 0.1);
+}
+
+.premium-project-number {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  color: #676D77;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+}
+
+.premium-project-status {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: #52657D;
+  background: rgba(115, 119, 128, 0.08);
+  border: 1px solid rgba(115, 119, 128, 0.2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.premium-project-icon {
+  color: #52657D;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #DDE1E7, #FFFFFF);
+  border: 1px solid rgba(82, 101, 125, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.premium-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(115, 119, 128, 0.15);
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 180px;
+  height: 180px;
+}
+
+.orbit-two {
+  width: 230px;
+  height: 230px;
+  border-style: dashed;
+  animation: premium-orbit-spin 30s linear infinite;
+}
+
+@keyframes premium-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.premium-project-content {
+  padding: 30px;
+}
+
+.premium-project-content h3,
+.premium-skill-card h3,
+.premium-journey-card h3,
+.premium-research-content h3 {
+  color: #17181C;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 12px 0;
+}
+
+.premium-project-content > p:not(.premium-eyebrow),
+.premium-research-content > p:not(.premium-eyebrow),
+.premium-github-card p:not(.premium-eyebrow),
+.premium-timeline-item p {
+  color: #555B65;
+  line-height: 1.75;
+}
+
+.premium-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.premium-tags span {
+  color: #555B65;
+  font-size: 12px;
+  padding: 8px 13px;
+  background: rgba(115, 119, 128, 0.06);
+  border: 1px solid rgba(115, 119, 128, 0.15);
+  border-radius: 999px;
+}
+
+.premium-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #52657D;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.premium-text-link:hover {
+  color: #FFFFFF;
+}
+
+.premium-section-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.premium-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 25px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #52657D, #737780);
+  color: #F5F5F7;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.premium-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(115, 119, 128, 0.2);
+}
+
+.premium-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.premium-skill-card,
+.premium-journey-card {
+  padding: 30px;
+}
+
+.premium-skill-card > svg,
+.premium-journey-card > svg {
+  color: #737780;
+  margin-bottom: 22px;
+}
+
+.premium-skill-card h3 {
+  font-size: 21px;
+}
+
+.premium-timeline {
+  border-left: 1px solid rgba(115, 119, 128, 0.3);
+  padding-left: 22px;
+  margin: 28px 0;
+}
+
+.premium-timeline-item {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.premium-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.premium-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #737780;
+  box-shadow: 0 0 15px rgba(115, 119, 128, 0.5);
+}
+
+.premium-timeline-item span {
+  color: #737780;
+  font-size: 12px;
+}
+
+.premium-timeline-item h3 {
+  font-size: 20px;
+}
+
+.premium-research-card {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+}
+
+.premium-research-visual {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #52657D;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(115, 119, 128, 0.15),
+    transparent 70%
+  );
+}
+
+.premium-research-content {
+  padding: 45px;
+}
+
+.premium-research-content h3 {
+  font-size: clamp(25px, 3vw, 38px);
+}
+
+.premium-github-card {
+  padding: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.premium-github-card h2 {
+  color: #17181C;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.04em;
+  margin: 15px 0;
+}
+
+.premium-github-card p {
+  max-width: 600px;
+}
+
+.premium-github-card .premium-button {
+  margin-top: 24px;
+}
+
+.premium-github-icon {
+  color: #737780;
+  padding: 30px;
+  flex-shrink: 0;
+}
+
+.premium-contact-section {
+  text-align: center;
+  padding: 130px 24px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(115, 119, 128, 0.08),
+    transparent 65%
+  );
+}
+
+.premium-contact-section p:not(.premium-eyebrow) {
+  max-width: 600px;
+  color: #555B65;
+  line-height: 1.8;
+  margin: 24px auto 30px;
+}
+
+.premium-footer {
+  border-top: 1px solid rgba(115, 119, 128, 0.15);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 50px 40px 25px;
+}
+
+.premium-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.premium-footer-logo {
+  color: #17181C;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.premium-footer-logo span {
+  color: #737780;
+}
+
+.premium-footer p {
+  color: #555B65;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.premium-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #555B65;
+  font-size: 14px;
+}
+
+.premium-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.premium-footer-links a:hover {
+  color: #52657D;
+}
+
+.premium-back-top {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(115, 119, 128, 0.3);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #737780;
+}
+
+.premium-footer-bottom {
+  border-top: 1px solid rgba(115, 119, 128, 0.1);
+  margin-top: 40px;
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+@media (max-width: 1050px) {
+  .premium-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .premium-section {
+    padding: 65px 20px;
+  }
+
+  .premium-project-grid,
+  .premium-journey-grid,
+  .premium-skills-grid,
+  .premium-research-card {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-project-visual {
+    height: 210px;
+  }
+
+  .premium-project-content,
+  .premium-skill-card,
+  .premium-journey-card,
+  .premium-research-content {
+    padding: 24px;
+  }
+
+  .premium-research-visual {
+    min-height: 260px;
+  }
+
+  .premium-github-card {
+    padding: 28px;
+  }
+
+  .premium-github-icon {
+    display: none;
+  }
+
+  .premium-contact-section {
+    padding: 80px 20px;
+  }
+
+  .premium-footer {
+    padding: 35px 20px;
+  }
+
+  .premium-footer-top,
+  .premium-footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-orbit {
+    animation: none;
+  }
+
+  .premium-project-card,
+  .premium-skill-card,
+  .premium-journey-card,
+  .premium-button {
+    transition: none;
+  }
+
+  .premium-project-card:hover,
+  .premium-skill-card:hover,
+  .premium-journey-card:hover,
+  .premium-button:hover {
+    transform: none;
+  }
+}
