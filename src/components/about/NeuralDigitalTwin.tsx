@@ -69,12 +69,12 @@ export default function NeuralDigitalTwin() {
     <div
       className="digital-twin"
       role="img"
-      aria-label="Interactive 3D neural face"
+      aria-label="Transparent neural particle head"
     >
       <div className="twin-header">
         <i />
-        NEURAL DIGITAL TWIN
-        <span>V.02</span>
+        NEURAL CONSCIOUSNESS
+        <span>V.03</span>
       </div>
 
       <div className="twin-canvas">
@@ -116,7 +116,7 @@ export default function NeuralDigitalTwin() {
         {data ? (
           <>
             <span>468 LANDMARKS</span>
-            <span>14,000 NEURAL PIXELS</span>
+            <span>3D POINT CLOUD</span>
           </>
         ) : (
           <span>{error ? "UNAVAILABLE" : "INITIALISING"}</span>

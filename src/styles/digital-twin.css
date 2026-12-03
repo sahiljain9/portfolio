@@ -106,3 +106,19 @@
   background: rgba(255,255,255,.88);
   backdrop-filter: blur(20px);
 }
+
+
+/* Transparent neural consciousness */
+
+.digital-twin {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #FFFFFF 0%,
+    #EDF3FA 45%,
+    #D5E0EE 100%
+  );
+}
+
+.twin-canvas {
+  inset: 30px 0 125px;
+}

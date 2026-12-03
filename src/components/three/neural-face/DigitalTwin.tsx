@@ -4,11 +4,7 @@ import * as THREE from "three";
 
 import type { FaceData } from "../../../utils/faceLandmarks";
 import { createFaceGeometry } from "./FaceGeometry";
-
-import MetallicFace from "./MetallicFace";
-import NeuralParticles from "./NeuralParticles";
-import NeuralConnections from "./NeuralConnections";
-import EnergySignals from "./EnergySignals";
+import TransparentHead from "./TransparentHead";
 
 export default function DigitalTwin({
   data,
@@ -32,82 +28,35 @@ export default function DigitalTwin({
     group.current.rotation.y =
       THREE.MathUtils.damp(
         group.current.rotation.y,
-        state.pointer.x * 0.42 +
-          Math.sin(t * 0.4) * 0.1,
-        4,
+        state.pointer.x * 0.65 +
+          Math.sin(t * 0.35) * 0.2,
+        3,
         delta
       );
 
     group.current.rotation.x =
       THREE.MathUtils.damp(
         group.current.rotation.x,
-        -state.pointer.y * 0.15,
-        4,
+        -state.pointer.y * 0.18,
+        3,
         delta
       );
 
     group.current.position.y =
-      Math.sin(t * 0.8) * 0.035;
+      0.25 + Math.sin(t * 0.7) * 0.045;
   });
 
   return (
-    <>
-      <ambientLight intensity={1.6} />
-
-      <directionalLight
-        position={[3, 4, 5]}
-        intensity={4}
-        color="#FFFFFF"
+    <group
+      ref={group}
+      position={[0, 0.25, 0]}
+      rotation={[0, -0.2, 0]}
+      scale={0.88}
+    >
+      <TransparentHead
+        geometry={geometry}
+        reducedMotion={reducedMotion}
       />
-
-      <directionalLight
-        position={[-3, 1, 3]}
-        intensity={3}
-        color="#6BB6FF"
-      />
-
-      <pointLight
-        position={[0, 2, -2]}
-        intensity={15}
-        color="#80C7FF"
-      />
-
-      <group ref={group}>
-        <MetallicFace geometry={geometry} />
-
-        <NeuralParticles
-          geometry={geometry}
-          reducedMotion={reducedMotion}
-        />
-
-        <NeuralConnections data={data} />
-
-        <EnergySignals
-          data={data}
-          reducedMotion={reducedMotion}
-        />
-      </group>
-
-      <mesh position={[0, 0, -0.8]}>
-        <torusGeometry args={[2, 0.008, 8, 160]} />
-        <meshBasicMaterial
-          color="#8BA9CB"
-          transparent
-          opacity={0.45}
-        />
-      </mesh>
-
-      <mesh
-        position={[0, 0, -0.9]}
-        rotation={[0.2, 0.3, 0]}
-      >
-        <torusGeometry args={[2.15, 0.005, 8, 160]} />
-        <meshBasicMaterial
-          color="#B5C9DF"
-          transparent
-          opacity={0.35}
-        />
-      </mesh>
-    </>
+    </group>
   );
 }
