@@ -1,3 +1,4 @@
+import FounderProfile from "../components/about/FounderProfile";
 import AboutHero from "../components/about/AboutHero";
 import AboutStory from "../components/about/AboutStory";
 import AboutExpertise from "../components/about/AboutExpertise";
@@ -14,6 +15,7 @@ export default function About() {
     <>
       <main className="about-page">
         <AboutHero />
+      <FounderProfile />
         <AboutStory />
         <AboutExpertise />
         <AboutJourney />

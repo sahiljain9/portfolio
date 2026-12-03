@@ -6,5 +6,5 @@ export const portfolioConfig = {
   github: "https://github.com/sahiljain9",
   linkedin: "https://www.linkedin.com/in/sahil-jain-b79a15274/",
   email: "sahiljain7709@gmail.com",
-  resumeFile: "",
+  resumeFile: "documents/Sahil_Sanjay_Jain_Resume.pdf",
 };

@@ -1,3 +1,4 @@
+import FounderProfile from "../components/about/FounderProfile";
 import Hero from "../components/home/Hero";
 import Introduction from "../components/home/Introduction";
 import FeaturedProjects from "../components/home/FeaturedProjects";
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <Introduction />
+      <FounderProfile />
         <FeaturedProjects />
         <SkillsPreview />
         <JourneyPreview />

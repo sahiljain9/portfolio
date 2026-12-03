@@ -6,7 +6,7 @@ export const profile = {
   location: "Ireland",
   github: "https://github.com/sahiljain9",
   linkedin: "https://www.linkedin.com/in/sahil-jain-b79a15274/",
-  photo: "",
+  photo: import.meta.env.BASE_URL + "images/profile/profile.jpg",
   resume: "",
 
   introduction:
